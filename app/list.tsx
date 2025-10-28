@@ -28,9 +28,11 @@ const list = () => {
   }, []);
 
   const loadMorePress = () => {
-    const nextLoadedCount = lastLoadedCount + 15
-    setData([...fullData.slice(0, nextLoadedCount)]);
-    setLastLoadedCount(nextLoadedCount);
+    if (data.length !== fullData.length) {
+      const nextLoadedCount = lastLoadedCount + 15;
+      setData([...fullData.slice(0, nextLoadedCount)]);
+      setLastLoadedCount(nextLoadedCount);
+    }
   };
 
   const renderItem = ({ item }: any) => {
